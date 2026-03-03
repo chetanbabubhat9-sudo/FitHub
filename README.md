@@ -1,6 +1,6 @@
 # FitHub
 
-FitHub, journey to your wellness, is a iniatiative taken by the Second Year Engineering students as their Mini project.
+FitHub, journey to your wellness, is a iniatiative taken by the Second Year Engineering students of Pokhara University, as their Mini project.
 
 ## Authors
 

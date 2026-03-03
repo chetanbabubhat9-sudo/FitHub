@@ -37,7 +37,6 @@ const userSchema = new mongoose.Schema({
         type: Number,
         required: true,
     },
-
 })
 
 userSchema.pre('save', function (next) {

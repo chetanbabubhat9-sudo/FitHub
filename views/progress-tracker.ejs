@@ -1,4 +1,220 @@
-<% include ./partials/dashboard-header.ejs %>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/stylesheets/dashboard.css" />
+</head>
 
 
-<% include ./partials/dashboard-footer.ejs %>
+<body>
+
+
+    <div class="sideBar">
+        <div class="dashboard">
+            <div class="logo">
+                <img src="/images/titleIcon.png" width="95px" alt="" />
+                <div class="branding">
+                    <p>FitHub</p>
+                    <small>journey to your wellness...</small>
+                </div>
+            </div>
+
+            <div class="subDashboard hideOnPhone">
+                <a href="/dashboard/profile">
+                    <div class="profile modules">
+                        <img src="/images/dashboardImages/profile.png" width="42px" alt="" />
+                        <h2 class="moduleName">Profile</h2>
+                    </div>
+                </a>
+
+
+                <a href="/dashboard/workout">
+                    <div class="workout modules">
+                        <img src="/images/dashboardImages/workout.png" width="42px" alt="" />
+                        <h2 class="moduleName">Workout</h2>
+                    </div>
+                </a>
+
+                <a href="/dashboard/diet-info">
+                    <div class="diet modules">
+                        <img src="/images/dashboardImages/dietInfo.png" width="42px" alt="" />
+                        <h2 class="moduleName">Dietary Infomation</h2>
+                    </div>
+                </a>
+                <a href="/dashboard/meditation">
+                    <div class="meditation modules">
+                        <img src="/images/dashboardImages/meditation.png" width="42px" alt="" />
+                        <h2 class="moduleName">Meditaion</h2>
+                    </div>
+                </a>
+
+                <a href="/dashboard/progress-tracker">
+
+                    <div class="tracker modules">
+                        <img src="/images/dashboardImages/tracker.png" width="42px" alt="" />
+                        <h2 class="moduleName">Progress Tracker</h2>
+                    </div>
+                </a>
+                <div class="logout">
+                    <img src="/images/dashboardImages/logout.svg" alt="" />
+                    <a href="/logout">
+                        <p class="moduleName">Logout</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main>
+        <div class="topBar">
+            <div class="mobileLogo hideOnPc">
+                <div class="dropDownBars">
+                    <img class="dropDownBarsIcon" src="/images/menu.svg" alt="" />
+                    <div class="dropDownMenu hidden">
+                        <div class="phoneLogo">
+                            <img src="/images/titleIcon.png" width="95px" alt="" />
+                            <div class="branding">
+                                <p>FitHub</p>
+                                <small>journey to your wellness...</small>
+                            </div>
+                        </div>
+                        <a href="/dashboard/profile">
+                            <div class="profile modules">
+                                <img src="/images/dashboardImages/profile.png" width="42px" alt="" />
+                                <h2 class="moduleName">Profile</h2>
+                            </div>
+                        </a>
+
+
+                        <a href="/dashboard/workout">
+                            <div class="workout modules">
+                                <img src="/images/dashboardImages/workout.png" width="42px" alt="" />
+                                <h2 class="moduleName">Workout</h2>
+                            </div>
+                        </a>
+
+                        <a href="/dashboard/diet-info">
+                            <div class="diet modules">
+                                <img src="/images/dashboardImages/dietInfo.png" width="42px" alt="" />
+                                <h2 class="moduleName">Dietary Infomation</h2>
+                            </div>
+                        </a>
+                        <a href="/dashboard/meditation">
+                            <div class="meditation modules">
+                                <img src="/images/dashboardImages/meditation.png" width="42px" alt="" />
+                                <h2 class="moduleName">Meditaion</h2>
+                            </div>
+                        </a>
+
+                        <a href="/dashboard/progress-tracker">
+
+                            <div class="tracker modules">
+                                <img src="/images/dashboardImages/tracker.png" width="42px" alt="" />
+                                <h2 class="moduleName">Progress Tracker</h2>
+                            </div>
+                        </a>
+                        <div class="logoutPhone">
+                            <img src="/images/dashboardImages/logout.svg" alt="" />
+                            <p class="moduleName">Logout</p>
+                        </div>
+                    </div>
+                </div>
+                <img class="mobileTitleIcon" src="/images/titleIcon.png" alt="" width="50px" />
+            </div>
+            <div class="userIntro">
+                <div class="userName">
+                    <%= user.username %>
+                </div>
+                <div class="userImage">
+                    <img src="/images/dashboardImages/profileicon.png" alt="" />
+                </div>
+            </div>
+        </div>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            #calendar {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+                margin: 20px auto;
+                max-width: 600px;
+                padding: 10px;
+            }
+
+            .calendar-day {
+                background-color: #f0f0f0;
+                border: 1px solid #ccc;
+                padding: 10px;
+                text-align: center;
+                cursor: pointer;
+            }
+
+            .completed {
+                background-color: #b7e0cd;
+                /* Light green */
+            }
+        </style>
+        </head>
+
+        <body>
+            <h1>Calendar Progress Tracker</h1>
+            <div id="calendar">
+                <!-- Calendar content will be generated here -->
+            </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const calendarContainer = document.getElementById('calendar');
+                    const totalDays = 30; // Change this to match the total number of days in your calendar
+                    const completedDays = JSON.parse(localStorage.getItem('completedDays')) || {};
+
+                    // Generate calendar days
+                    for (let day = 1; day <= totalDays; day++) {
+                        const dayElement = document.createElement('div');
+                        dayElement.textContent = day;
+                        dayElement.classList.add('calendar-day');
+                        dayElement.dataset.day = day;
+                        if (completedDays[day]) {
+                            dayElement.classList.add('completed');
+                        }
+                        dayElement.addEventListener('click', handleDayClick);
+                        calendarContainer.appendChild(dayElement);
+                    }
+
+                    // Function to handle click on calendar day
+                    function handleDayClick(event) {
+                        const clickedDay = event.target.dataset.day;
+                        const isCompleted = event.target.classList.contains('completed');
+
+                        // Toggle completed class
+                        if (!isCompleted) {
+                            event.target.classList.add('completed');
+                            completedDays[clickedDay] = true;
+                            console.log(`Day ${clickedDay} marked as completed.`);
+                        } else {
+                            event.target.classList.remove('completed');
+                            delete completedDays[clickedDay];
+                            console.log(`Day ${clickedDay} marked as incomplete.`);
+                        }
+
+                        // Save completed days to local storage
+                        localStorage.setItem('completedDays', JSON.stringify(completedDays));
+                    }
+                });
+            </script>
+
+        </body>
+
+</html>

@@ -52,17 +52,17 @@ router.get("/dashboard/progress-tracker", isLoggedIn, async function (req, res) 
   res.render("progress-tracker", { user });
 });
 
-router.get("/dashboard/workout/beginner", isLoggedIn,async function (req, res) {
+router.get("/dashboard/workout/beginner", isLoggedIn, async function (req, res) {
   const user = await userModel.findOne({ username: req.session.passport.user })
   res.render("beginner", { user });
 })
 
-router.get("/dashboard/workout/intermediate", isLoggedIn,async function (req, res) {
+router.get("/dashboard/workout/intermediate", isLoggedIn, async function (req, res) {
   const user = await userModel.findOne({ username: req.session.passport.user })
   res.render("intermediate", { user });
 })
 
-router.get("/dashboard/workout/advance", isLoggedIn,async function (req, res) {
+router.get("/dashboard/workout/advance", isLoggedIn, async function (req, res) {
   const user = await userModel.findOne({ username: req.session.passport.user })
   res.render("advance", { user });
 })
@@ -77,6 +77,11 @@ router.post("/register", function (req, res, next) {
     weight: req.body.weight,
     password: req.body.password,
   });
+  if(!userCreated){
+    res.status(200).json({ mssge: userData });
+
+  }
+
   userModel.register(userData, req.body.password).then(function () {
     passport.authenticate("local")(req, res, function () {
       res.redirect("/dashboard/profile");

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Workout | FitHub</title>
+    <title>Diet Info | FitHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="../stylesheets/diet-info.css" />
 </head>
@@ -19,7 +19,6 @@
                     <small>journey to your wellness...</small>
                 </div>
             </div>
-
             <div class="subDashboard hideOnPhone">
                 <a href="/dashboard/profile">
                     <div class="profile modules">
@@ -57,7 +56,9 @@
                 </a>
                 <div class="logout">
                     <img src="../images/dashboardImages/logout.svg" alt="" />
-                    <a href="/logout"><p class="moduleName">Logout</p></a>
+                    <a href="/logout">
+                        <p class="moduleName">Logout</p>
+                    </a>
                 </div>
             </div>
         </div>
@@ -97,14 +98,18 @@
                         </div>
                         <div class="logoutPhone">
                             <img src="../images/dashboardImages/logout.svg" alt="" />
-                            <a href="/logout"><p class="moduleName">Logout</p></a>
+                            <a href="/logout">
+                                <p class="moduleName">Logout</p>
+                            </a>
                         </div>
                     </div>
                 </div>
                 <img class="mobileTitleIcon" src="../images/titleIcon.png" alt="" width="50px" />
             </div>
             <div class="userIntro">
-                <div class="userName"><%= user.username %></div>
+                <div class="userName">
+                    <%= user.username %>
+                </div>
                 <div class="userImage">
                     <img src="/images/dashboardImages/profileicon.png" alt="" />
                 </div>

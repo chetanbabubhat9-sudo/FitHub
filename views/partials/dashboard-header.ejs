@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
@@ -62,7 +62,9 @@
                 </a>
                 <div class="logout">
                     <img src="/images/dashboardImages/logout.svg" alt="" />
-                    <a href="/logout"><p class="moduleName">Logout</p></a>
+                    <a href="/logout">
+                        <p class="moduleName">Logout</p>
+                    </a>
                 </div>
             </div>
         </div>
@@ -86,15 +88,15 @@
                                 <h2 class="moduleName">Profile</h2>
                             </div>
                         </a>
-        
-        
+
+
                         <a href="/dashboard/workout">
                             <div class="workout modules">
                                 <img src="/images/dashboardImages/workout.png" width="42px" alt="" />
                                 <h2 class="moduleName">Workout</h2>
                             </div>
                         </a>
-        
+
                         <a href="/dashboard/diet-info">
                             <div class="diet modules">
                                 <img src="/images/dashboardImages/dietInfo.png" width="42px" alt="" />
@@ -107,9 +109,9 @@
                                 <h2 class="moduleName">Meditaion</h2>
                             </div>
                         </a>
-        
+
                         <a href="/dashboard/progress-tracker">
-        
+
                             <div class="tracker modules">
                                 <img src="/images/dashboardImages/tracker.png" width="42px" alt="" />
                                 <h2 class="moduleName">Progress Tracker</h2>
@@ -124,7 +126,9 @@
                 <img class="mobileTitleIcon" src="/images/titleIcon.png" alt="" width="50px" />
             </div>
             <div class="userIntro">
-                <div class="userName"><%= user.username %></div>
+                <div class="userName">
+                    <%= user.username %>
+                </div>
                 <div class="userImage">
                     <img src="/images/dashboardImages/profileicon.png" alt="" />
                 </div>
